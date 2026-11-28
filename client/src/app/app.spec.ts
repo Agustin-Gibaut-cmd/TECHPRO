@@ -24,13 +24,13 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render the login page at the root route', async () => {
+  it('should render the landing page at the root route', async () => {
     const fixture = TestBed.createComponent(App);
     const router = TestBed.inject(Router);
     await router.navigateByUrl('/');
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(router.url).toBe('/login');
-    expect(compiled.querySelector('h1')?.textContent).toContain('Iniciar sesión');
+    expect(router.url).toBe('/');
+    expect(compiled.querySelector('h1')?.textContent).toContain('TECHPRO');
   });
 });
