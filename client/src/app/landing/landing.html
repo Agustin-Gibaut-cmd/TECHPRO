@@ -1,67 +1,121 @@
-<header class="fixed inset-x-0 top-0 z-20 border-b border-white/10 bg-black/90 backdrop-blur">
+<header class="sticky top-0 z-20 border-b border-[#5A7085] bg-[#0C1218]/95 backdrop-blur">
   <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
-    <a href="/" class="flex items-center gap-2 text-white">
-      <span class="h-6 w-6 border border-white"></span>
+    <a href="/" class="flex items-center gap-2 text-[#F1F6F8]">
+      <span class="h-6 w-6 border border-[#9AF3C7]"></span>
       <span class="text-sm font-semibold tracking-wide">TECHPRO</span>
     </a>
     <div class="hidden items-center gap-6 md:flex">
-      <a href="#inicio" class="text-sm text-white/80 hover:text-white">Inicio</a>
-      <a href="#modulos" class="text-sm text-white/80 hover:text-white">Servicios / Modulos</a>
-      <a href="#proceso" class="text-sm text-white/80 hover:text-white">Proceso</a>
-      <button type="button" (click)="goToRegister()" class="border border-white px-4 py-2 text-sm text-white">Registrarse</button>
-      <button type="button" (click)="goToLogin()" class="bg-white px-4 py-2 text-sm text-black">Iniciar sesion</button>
+      <a href="#inicio" class="text-sm text-[#AFBDC7] hover:text-[#F1F6F8]">Inicio</a>
+      <a href="#modulos" class="text-sm text-[#AFBDC7] hover:text-[#F1F6F8]">Modulos</a>
+      <a href="#proceso" class="text-sm text-[#AFBDC7] hover:text-[#F1F6F8]">Como funciona</a>
+      <a href="#beneficios" class="text-sm text-[#AFBDC7] hover:text-[#F1F6F8]">Beneficios</a>
+      <a href="#faq" class="text-sm text-[#AFBDC7] hover:text-[#F1F6F8]">FAQ</a>
+      <button type="button" (click)="goToRegister()" class="border border-[#9AF3C7] px-4 py-2 text-sm text-[#9AF3C7]">Registrarse</button>
+      <button type="button" (click)="goToLogin()" class="bg-[#9AF3C7] px-4 py-2 text-sm text-[#0C1218] font-medium">Iniciar sesion</button>
     </div>
-    <button type="button" (click)="toggleMenu()" class="md:hidden text-white" aria-label="Abrir menu">Menu</button>
+    <button type="button" (click)="toggleMenu()" class="md:hidden text-[#F1F6F8]" aria-label="Abrir menu">Menu</button>
   </nav>
   @if (menuOpen()) {
-    <div class="border-t border-white/10 bg-black px-6 py-4 md:hidden">
+    <div class="border-t border-[#5A7085] bg-[#0C1218] px-6 py-4 md:hidden">
       <div class="flex flex-col gap-3">
-        <a href="#inicio" class="text-sm text-white/80">Inicio</a>
-        <a href="#modulos" class="text-sm text-white/80">Servicios / Modulos</a>
-        <a href="#proceso" class="text-sm text-white/80">Proceso</a>
-        <button type="button" (click)="goToRegister()" class="border border-white px-4 py-2 text-sm text-white">Registrarse</button>
-        <button type="button" (click)="goToLogin()" class="bg-white px-4 py-2 text-sm text-black">Iniciar sesion</button>
+        <a href="#inicio" class="text-sm text-[#AFBDC7]">Inicio</a>
+        <a href="#modulos" class="text-sm text-[#AFBDC7]">Modulos</a>
+        <a href="#proceso" class="text-sm text-[#AFBDC7]">Como funciona</a>
+        <a href="#beneficios" class="text-sm text-[#AFBDC7]">Beneficios</a>
+        <a href="#faq" class="text-sm text-[#AFBDC7]">FAQ</a>
+        <button type="button" (click)="goToRegister()" class="border border-[#9AF3C7] px-4 py-2 text-sm text-[#9AF3C7]">Registrarse</button>
+        <button type="button" (click)="goToLogin()" class="bg-[#9AF3C7] px-4 py-2 text-sm text-[#0C1218] font-medium">Iniciar sesion</button>
       </div>
     </div>
   }
 </header>
 
-<main id="inicio" class="relative min-h-screen bg-black text-white">
+<main id="inicio" class="bg-[#0C1218] text-[#F1F6F8]">
   <section class="relative flex min-h-screen items-center justify-center overflow-hidden px-6 pt-16">
-    <div class="absolute inset-0 bg-gradient-to-b from-black via-black/90 to-black"></div>
+    <div class="absolute inset-0 bg-[#172129]"></div>
     <div class="relative z-10 mx-auto max-w-3xl text-center">
       <h1 class="text-4xl font-semibold tracking-tight sm:text-6xl">
         {{ slides[slideIndex()].title }}
       </h1>
-      <p class="mt-4 text-base text-white/70 sm:text-lg">
+      <p class="mt-4 text-base text-[#AFBDC7] sm:text-lg">
         {{ slides[slideIndex()].subtitle }}
       </p>
       <div class="mt-8 flex items-center justify-center gap-4">
-        <button type="button" (click)="previousSlide()" aria-label="Slide anterior" class="h-11 w-11 border border-white text-white">&lt;</button>
-        <button type="button" (click)="goToRegister()" class="h-11 px-6 bg-white text-black text-sm font-medium">Comenzar</button>
-        <button type="button" (click)="nextSlide()" aria-label="Slide siguiente" class="h-11 w-11 border border-white text-white">&gt;</button>
+        <button type="button" (click)="previousSlide()" aria-label="Slide anterior" class="h-11 w-11 border border-[#9AF3C7] text-[#9AF3C7]">&lt;</button>
+        <button type="button" (click)="goToRegister()" class="h-11 px-6 bg-[#9AF3C7] text-[#0C1218] text-sm font-medium">Comenzar ahora</button>
+        <button type="button" (click)="nextSlide()" aria-label="Slide siguiente" class="h-11 w-11 border border-[#9AF3C7] text-[#9AF3C7]">&gt;</button>
       </div>
+      <button type="button" (click)="goToLogin()" class="mt-4 text-sm text-[#AFBDC7] hover:text-[#F1F6F8]">Explorar modulos</button>
     </div>
   </section>
 
   <section id="modulos" class="mx-auto max-w-7xl px-6 py-20">
-    <h2 class="text-2xl font-semibold">Que ofrece TECHPRO</h2>
-    <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+    <h2 class="text-2xl font-semibold text-[#F1F6F8]">Que ofrece TECHPRO</h2>
+    <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       @for (feature of features; track feature.title) {
-        <article class="border border-white/20 p-6">
-          <h3 class="text-lg font-medium">{{ feature.title }}</h3>
-          <p class="mt-2 text-sm text-white/70">{{ feature.description }}</p>
+        <article class="border border-[#5A7085] bg-[#172129] p-6">
+          <h3 class="text-lg font-medium text-[#F1F6F8]">{{ feature.title }}</h3>
+          <p class="mt-2 text-sm text-[#AFBDC7]">{{ feature.description }}</p>
         </article>
       }
     </div>
   </section>
 
-  <section id="proceso" class="border-t border-white/10 px-6 py-20">
+  <section id="proceso" class="border-t border-[#5A7085] px-6 py-20">
     <div class="mx-auto max-w-7xl">
-      <h2 class="text-2xl font-semibold">Proceso</h2>
-      <p class="mt-4 max-w-2xl text-sm text-white/70">
-        Recibe, diagnostica, repara y entrega con trazabilidad completa.
+      <h2 class="text-2xl font-semibold text-[#F1F6F8]">Como funciona</h2>
+      <div class="mt-8 grid gap-6 md:grid-cols-4">
+        @for (step of steps; track step.number) {
+          <article class="border border-[#5A7085] bg-[#172129] p-6">
+            <span class="text-[#9AF3C7] font-semibold">{{ step.number }}</span>
+            <h3 class="mt-2 text-lg font-medium text-[#F1F6F8]">{{ step.title }}</h3>
+            <p class="mt-2 text-sm text-[#AFBDC7]">{{ step.description }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="beneficios" class="px-6 py-20">
+    <div class="mx-auto max-w-7xl">
+      <h2 class="text-2xl font-semibold text-[#F1F6F8]">Beneficios</h2>
+      <p class="mt-4 max-w-2xl text-sm text-[#AFBDC7]">
+        Talleres de electronica, servicio tecnico de PC, reparacion de celulares y soporte IT.
       </p>
     </div>
   </section>
+
+  <section id="faq" class="border-t border-[#5A7085] px-6 py-20">
+    <div class="mx-auto max-w-3xl">
+      <h2 class="text-2xl font-semibold text-[#F1F6F8]">Preguntas frecuentes</h2>
+      <div class="mt-6 space-y-3">
+        @for (item of faqItems; track item.question; let i = $index) {
+          <div class="border border-[#5A7085] bg-[#172129]">
+            <button type="button" (click)="toggleFaq(i)" class="flex w-full items-center justify-between px-4 py-3 text-left text-[#F1F6F8]">
+              <span>{{ item.question }}</span>
+              <span>{{ openFaq() === i ? '-' : '+' }}</span>
+            </button>
+            @if (openFaq() === i) {
+              <p class="px-4 pb-4 text-sm text-[#AFBDC7]">{{ item.answer }}</p>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-[#5A7085] px-6 py-20 text-center">
+    <h2 class="text-2xl font-semibold text-[#F1F6F8]">Comienza hoy</h2>
+    <p class="mt-3 text-sm text-[#AFBDC7]">Crea tu cuenta y gestiona tu taller.</p>
+    <div class="mt-6 flex justify-center gap-4">
+      <button type="button" (click)="goToRegister()" class="bg-[#9AF3C7] px-6 py-3 text-sm font-medium text-[#0C1218]">Crear cuenta</button>
+      <button type="button" (click)="goToLogin()" class="border border-[#9AF3C7] px-6 py-3 text-sm text-[#9AF3C7]">Iniciar sesion</button>
+    </div>
+  </section>
+
+  <footer class="border-t border-[#5A7085] px-6 py-10">
+    <div class="mx-auto max-w-7xl text-sm text-[#AFBDC7]">
+      TECHPRO - Sistema de gestion de taller. Todos los derechos reservados.
+    </div>
+  </footer>
 </main>
