@@ -1,7 +1,8 @@
 import { Component, inject, signal, WritableSignal } from '@angular/core';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
-import { AuthCredentials, AuthForm } from '../auth-form/auth-form';
+import { AuthCredentials } from '../auth-form/auth-form.models';
+import { AuthForm } from '../auth-form/auth-form';
 import { AuthService } from '../auth.service';
 import { extractErrorMessage } from '../error.utils';
 

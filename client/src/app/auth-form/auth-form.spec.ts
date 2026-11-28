@@ -1,7 +1,8 @@
 
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { vi } from 'vitest';
-import { AuthCredentials, AuthForm } from './auth-form';
+import { AuthCredentials } from './auth-form.models';
+import { AuthForm } from './auth-form';
 
 describe('AuthForm', () => {
   let component: AuthForm;
