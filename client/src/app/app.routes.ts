@@ -6,6 +6,7 @@ import { Dashboard } from './dashboard/dashboard';
 
 export const routes: Routes = [
   { path: 'login', component: Login },
+  { path: 'register', redirectTo: 'login', pathMatch: 'full' },
   { path: 'dashboard', component: Dashboard, canActivate: [authGuard] },
   { path: '', component: Landing, pathMatch: 'full' },
   { path: '**', redirectTo: 'login' },

@@ -31,6 +31,6 @@ describe('App', () => {
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(router.url).toBe('/');
-    expect(compiled.querySelector('h1')?.textContent).toContain('TECHPRO');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Reparacion');
   });
 });
