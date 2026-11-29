@@ -36,6 +36,15 @@ class HealthCheckApiTests(SimpleTestCase):
         self.assertIn("no-store", response.get("Cache-Control", ""))
 
 
+class SecurityHeadersTests(SimpleTestCase):
+    def test_security_headers_are_enabled(self):
+        from django.conf import settings
+        self.assertTrue(settings.SECURE_CONTENT_TYPE_NOSNIFF)
+        self.assertEqual(settings.X_FRAME_OPTIONS, "DENY")
+        self.assertEqual(settings.SECURE_REFERRER_POLICY, "same-origin")
+        self.assertGreater(settings.DATA_UPLOAD_MAX_MEMORY_SIZE, 0)
+
+
 class ApiNoStoreMiddlewareTests(SimpleTestCase):
     """Verifica que ApiNoStoreMiddleware aplique no-store solo en rutas de API."""
 
