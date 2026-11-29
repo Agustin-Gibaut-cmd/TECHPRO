@@ -2,6 +2,8 @@
 
 from django.db import models
 
+from .state_machine import validate_transition
+
 
 class RepairNormalizationMixin:
     """Normaliza y valida una orden de reparación."""
@@ -19,6 +21,10 @@ class RepairNormalizationMixin:
         super().clean()
 
     def save(self, *args, **kwargs) -> None:
+        if self.pk:
+            old_status = type(self).objects.filter(pk=self.pk).values_list("status", flat=True).first()
+            if old_status is not None:
+                validate_transition(old_status, self.status)
         self._normalize_fields()
         if not kwargs.get("update_fields"):
             self.full_clean()

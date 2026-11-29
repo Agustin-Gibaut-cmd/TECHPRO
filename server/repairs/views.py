@@ -21,7 +21,7 @@ class RepairListCreateView(ListCreateAPIView):
 
     def get_queryset(self) -> QuerySet[Repair]:
         """Retorna únicamente las reparaciones pertenecientes a la cuenta autenticada."""
-        return Repair.objects.filter(created_by=self.request.user)
+        return Repair.objects.select_related("created_by").filter(created_by=self.request.user)
 
     def perform_create(self, serializer: RepairSerializer) -> None:
         """Asigna automáticamente al usuario actual como propietario del registro."""
@@ -36,4 +36,4 @@ class RepairUpdateView(RetrieveUpdateDestroyAPIView):
 
     def get_queryset(self) -> QuerySet[Repair]:
         """Garantiza que un usuario no pueda acceder a reparaciones de otros talleres."""
-        return Repair.objects.filter(created_by=self.request.user)
+        return Repair.objects.select_related("created_by").filter(created_by=self.request.user)
