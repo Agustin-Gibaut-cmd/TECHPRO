@@ -11,4 +11,4 @@ class OwnerScopedMixin:
     model: type[Model]
 
     def get_queryset(self) -> QuerySet[Any]:
-        return self.model.objects.filter(created_by=self.request.user)
+        return self.model.objects.select_related("created_by").filter(created_by=self.request.user)

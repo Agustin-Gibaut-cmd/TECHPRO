@@ -5,9 +5,9 @@ from django.core.validators import MinLengthValidator
 from django.db import models
 from django.db.models import Q
 
-from .constants import REPAIR_FIELD_BOUNDS, FieldBounds
-from .mixins import RepairNormalizationMixin
-from .validators import PHONE_VALIDATOR, SERIAL_VALIDATOR, _min_non_whitespace_regex
+from ..constants import REPAIR_FIELD_BOUNDS, FieldBounds
+from ..mixins import RepairNormalizationMixin
+from ..validators import PHONE_VALIDATOR, SERIAL_VALIDATOR, _min_non_whitespace_regex
 
 _PHONE_BOUNDS = REPAIR_FIELD_BOUNDS["customer_phone"]
 
