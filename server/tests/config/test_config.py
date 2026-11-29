@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 from django.core.exceptions import ImproperlyConfigured
 from django.http import HttpRequest, HttpResponse
-from django.test import SimpleTestCase
+from django.test import TestCase as SimpleTestCase
 from rest_framework import status
 from rest_framework.test import APIClient
 
@@ -32,7 +32,7 @@ class HealthCheckApiTests(SimpleTestCase):
 
         # Assert
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(response.data, {"status": "ok"})
+        self.assertEqual(response.data, {"status": "ok", "database": "ok"})
         self.assertIn("no-store", response.get("Cache-Control", ""))
 
 

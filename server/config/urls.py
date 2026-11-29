@@ -22,7 +22,14 @@ class HealthCheckView(APIView):
     throttle_classes = []
 
     def get(self, request: Request) -> Response:
-        return Response({"status": "ok"})
+        from django.db import connection
+        try:
+            with connection.cursor() as cursor:
+                cursor.execute("SELECT 1")
+            db_status = "ok"
+        except Exception:
+            db_status = "error"
+        return Response({"status": "ok", "database": db_status})
 
 
 urlpatterns = [
