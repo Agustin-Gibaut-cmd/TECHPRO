@@ -15,10 +15,69 @@
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/api/health/",
-          "host": [
-            "{{baseUrl}}"
-          ]
+          "raw": "{{baseUrl}}/api/health/"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "pm.test('body status ok', () => pm.expect(pm.response.json().status).to.eql('ok'));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get CSRF",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/csrf/"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set('csrfToken', pm.response.json().csrfToken);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/login/"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"admin@techpro.local\", \"password\": \"TechproTest!2026\"}"
         }
       },
       "event": [
@@ -34,7 +93,7 @@
       ]
     },
     {
-      "name": "CSRF",
+      "name": "Current User",
       "request": {
         "method": "GET",
         "header": [
@@ -44,10 +103,7 @@
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/api/auth/csrf/",
-          "host": [
-            "{{baseUrl}}"
-          ]
+          "raw": "{{baseUrl}}/api/auth/me/"
         }
       },
       "event": [
@@ -55,7 +111,68 @@
           "listen": "test",
           "script": {
             "exec": [
-              "pm.test('csrf ok', () => pm.response.to.have.status(200));"
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "pm.test('has email', () => pm.expect(pm.response.json().email).to.be.a('string'));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Me No Auth",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/me/"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 401', () => pm.response.to.have.status(401));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Logout",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/logout/"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 204', () => pm.response.to.have.status(204));"
             ],
             "type": "text/javascript"
           }
@@ -70,17 +187,18 @@
           {
             "key": "Content-Type",
             "value": "application/json"
+          },
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrfToken}}"
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/api/customers/",
-          "host": [
-            "{{baseUrl}}"
-          ]
+          "raw": "{{baseUrl}}/api/customers/"
         },
         "body": {
           "mode": "raw",
-          "raw": "{\"name\": \"Ana\", \"phone\": \"11223344\", \"email\": \"ana@example.com\"}"
+          "raw": "{\"name\": \"Ana Perez\", \"phone\": \"+54 11 1234-5678\", \"email\": \"ana@example.com\"}"
         }
       },
       "event": [
@@ -88,7 +206,8 @@
           "listen": "test",
           "script": {
             "exec": [
-              "pm.test('201',()=>pm.response.to.have.status(201)); pm.collectionVariables.set('customerId', pm.response.json().id);"
+              "pm.test('status 201', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('customerId', pm.response.json().id);"
             ],
             "type": "text/javascript"
           }
@@ -106,10 +225,7 @@
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/api/customers/{{customerId}}/",
-          "host": [
-            "{{baseUrl}}"
-          ]
+          "raw": "{{baseUrl}}/api/customers/{{customerId}}/"
         }
       },
       "event": [
@@ -117,7 +233,8 @@
           "listen": "test",
           "script": {
             "exec": [
-              "pm.test('200',()=>pm.response.to.have.status(200));"
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "pm.test('id number', () => pm.expect(pm.response.json().id).to.be.a('number'));"
             ],
             "type": "text/javascript"
           }
@@ -132,17 +249,18 @@
           {
             "key": "Content-Type",
             "value": "application/json"
+          },
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrfToken}}"
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/api/customers/{{customerId}}/",
-          "host": [
-            "{{baseUrl}}"
-          ]
+          "raw": "{{baseUrl}}/api/customers/{{customerId}}/"
         },
         "body": {
           "mode": "raw",
-          "raw": "{\"phone\": \"9999\"}"
+          "raw": "{\"phone\": \"+54 11 9999-9999\"}"
         }
       },
       "event": [
@@ -150,7 +268,7 @@
           "listen": "test",
           "script": {
             "exec": [
-              "pm.test('200',()=>pm.response.to.have.status(200));"
+              "pm.test('status 200', () => pm.response.to.have.status(200));"
             ],
             "type": "text/javascript"
           }
@@ -165,13 +283,14 @@
           {
             "key": "Content-Type",
             "value": "application/json"
+          },
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrfToken}}"
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/api/customers/{{customerId}}/",
-          "host": [
-            "{{baseUrl}}"
-          ]
+          "raw": "{{baseUrl}}/api/customers/{{customerId}}/"
         }
       },
       "event": [
@@ -179,7 +298,7 @@
           "listen": "test",
           "script": {
             "exec": [
-              "pm.test('204',()=>pm.response.to.have.status(204));"
+              "pm.test('status 204', () => pm.response.to.have.status(204));"
             ],
             "type": "text/javascript"
           }
@@ -194,13 +313,14 @@
           {
             "key": "Content-Type",
             "value": "application/json"
+          },
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrfToken}}"
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/api/customers/",
-          "host": [
-            "{{baseUrl}}"
-          ]
+          "raw": "{{baseUrl}}/api/customers/"
         },
         "body": {
           "mode": "raw",
@@ -212,7 +332,7 @@
           "listen": "test",
           "script": {
             "exec": [
-              "pm.test('400',()=>pm.response.to.have.status(400));"
+              "pm.test('status 400', () => pm.response.to.have.status(400));"
             ],
             "type": "text/javascript"
           }
@@ -230,10 +350,7 @@
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/api/customers/",
-          "host": [
-            "{{baseUrl}}"
-          ]
+          "raw": "{{baseUrl}}/api/customers/"
         }
       },
       "event": [
@@ -241,7 +358,518 @@
           "listen": "test",
           "script": {
             "exec": [
-              "pm.test('401',()=>pm.response.to.have.status(401));"
+              "pm.test('status 401', () => pm.response.to.have.status(401));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customer Method Not Allowed",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/customers/"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 405', () => pm.response.to.have.status(405));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create Supplier",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/suppliers/"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Distribuidora\", \"phone\": \"+54 11 2222-3333\", \"email\": \"ventas@example.com\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 201', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('supplierId', pm.response.json().id);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get Supplier",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/suppliers/{{supplierId}}/"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update Supplier",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/suppliers/{{supplierId}}/"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"phone\": \"+54 11 5555-5555\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete Supplier",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/suppliers/{{supplierId}}/"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 204', () => pm.response.to.have.status(204));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Supplier Invalid",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/suppliers/"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"bad\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 400', () => pm.response.to.have.status(400));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create Inventory",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/inventory/"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Cargador\", \"sku\": \"carg-001\", \"quantity\": 5, \"unit_price\": \"10.00\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 201', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('inventoryId', pm.response.json().id);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get Inventory",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/inventory/{{inventoryId}}/"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update Inventory",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/inventory/{{inventoryId}}/"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"quantity\": 8}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete Inventory",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/inventory/{{inventoryId}}/"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 204', () => pm.response.to.have.status(204));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inventory Invalid",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/inventory/"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"quantity\": 1}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 400', () => pm.response.to.have.status(400));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create Sale",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/sales/"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"product_name\": \"Cable\", \"quantity\": 2, \"unit_price\": \"10.00\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 201', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('saleId', pm.response.json().id);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get Sale",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/sales/{{saleId}}/"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update Sale",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/sales/{{saleId}}/"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"quantity\": 3}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete Sale",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/sales/{{saleId}}/"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 204', () => pm.response.to.have.status(204));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sale Invalid",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrfToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/sales/"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"customer_name\": \"X\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 400', () => pm.response.to.have.status(400));"
             ],
             "type": "text/javascript"
           }
@@ -256,13 +884,14 @@
           {
             "key": "Content-Type",
             "value": "application/json"
+          },
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrfToken}}"
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/api/repairs/",
-          "host": [
-            "{{baseUrl}}"
-          ]
+          "raw": "{{baseUrl}}/api/repairs/"
         },
         "body": {
           "mode": "raw",
@@ -274,7 +903,8 @@
           "listen": "test",
           "script": {
             "exec": [
-              "pm.test('201',()=>pm.response.to.have.status(201)); pm.collectionVariables.set('repairId', pm.response.json().id);"
+              "pm.test('status 201', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('repairId', pm.response.json().id);"
             ],
             "type": "text/javascript"
           }
@@ -292,10 +922,7 @@
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/api/repairs/{{repairId}}/",
-          "host": [
-            "{{baseUrl}}"
-          ]
+          "raw": "{{baseUrl}}/api/repairs/{{repairId}}/"
         }
       },
       "event": [
@@ -303,7 +930,7 @@
           "listen": "test",
           "script": {
             "exec": [
-              "pm.test('200',()=>pm.response.to.have.status(200));"
+              "pm.test('status 200', () => pm.response.to.have.status(200));"
             ],
             "type": "text/javascript"
           }
@@ -318,13 +945,14 @@
           {
             "key": "Content-Type",
             "value": "application/json"
+          },
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrfToken}}"
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/api/repairs/{{repairId}}/",
-          "host": [
-            "{{baseUrl}}"
-          ]
+          "raw": "{{baseUrl}}/api/repairs/{{repairId}}/"
         },
         "body": {
           "mode": "raw",
@@ -336,7 +964,7 @@
           "listen": "test",
           "script": {
             "exec": [
-              "pm.test('200',()=>pm.response.to.have.status(200));"
+              "pm.test('status 200', () => pm.response.to.have.status(200));"
             ],
             "type": "text/javascript"
           }
@@ -351,13 +979,14 @@
           {
             "key": "Content-Type",
             "value": "application/json"
+          },
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrfToken}}"
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/api/repairs/{{repairId}}/",
-          "host": [
-            "{{baseUrl}}"
-          ]
+          "raw": "{{baseUrl}}/api/repairs/{{repairId}}/"
         }
       },
       "event": [
@@ -365,7 +994,7 @@
           "listen": "test",
           "script": {
             "exec": [
-              "pm.test('204',()=>pm.response.to.have.status(204));"
+              "pm.test('status 204', () => pm.response.to.have.status(204));"
             ],
             "type": "text/javascript"
           }
@@ -373,24 +1002,25 @@
       ]
     },
     {
-      "name": "Create Inventory",
+      "name": "Repair Invalid",
       "request": {
         "method": "POST",
         "header": [
           {
             "key": "Content-Type",
             "value": "application/json"
+          },
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrfToken}}"
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/api/inventory/",
-          "host": [
-            "{{baseUrl}}"
-          ]
+          "raw": "{{baseUrl}}/api/repairs/"
         },
         "body": {
           "mode": "raw",
-          "raw": "{\"name\": \"Cargador\", \"sku\": \"carg-001\", \"quantity\": 5, \"unit_price\": \"10.00\"}"
+          "raw": "{\"customer_name\": \"A\"}"
         }
       },
       "event": [
@@ -398,7 +1028,7 @@
           "listen": "test",
           "script": {
             "exec": [
-              "pm.test('201',()=>pm.response.to.have.status(201)); pm.collectionVariables.set('inventoryId', pm.response.json().id);"
+              "pm.test('status 400', () => pm.response.to.have.status(400));"
             ],
             "type": "text/javascript"
           }
@@ -406,9 +1036,9 @@
       ]
     },
     {
-      "name": "Inventory Invalid",
+      "name": "Repair No Auth",
       "request": {
-        "method": "POST",
+        "method": "GET",
         "header": [
           {
             "key": "Content-Type",
@@ -416,14 +1046,7 @@
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/api/inventory/",
-          "host": [
-            "{{baseUrl}}"
-          ]
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\"quantity\": 1}"
+          "raw": "{{baseUrl}}/api/repairs/"
         }
       },
       "event": [
@@ -431,40 +1054,7 @@
           "listen": "test",
           "script": {
             "exec": [
-              "pm.test('400',()=>pm.response.to.have.status(400));"
-            ],
-            "type": "text/javascript"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Create Sale",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": {
-          "raw": "{{baseUrl}}/api/sales/",
-          "host": [
-            "{{baseUrl}}"
-          ]
-        },
-        "body": {
-          "mode": "raw",
-          "raw": "{\"product_name\": \"Cable\", \"quantity\": 2, \"unit_price\": \"10.00\"}"
-        }
-      },
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "exec": [
-              "pm.test('201',()=>pm.response.to.have.status(201)); pm.collectionVariables.set('saleId', pm.response.json().id);"
+              "pm.test('status 401', () => pm.response.to.have.status(401));"
             ],
             "type": "text/javascript"
           }
@@ -482,10 +1072,7 @@
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/api/reports/summary/",
-          "host": [
-            "{{baseUrl}}"
-          ]
+          "raw": "{{baseUrl}}/api/reports/summary/"
         }
       },
       "event": [
@@ -493,7 +1080,7 @@
           "listen": "test",
           "script": {
             "exec": [
-              "pm.test('200',()=>pm.response.to.have.status(200));"
+              "pm.test('status 200', () => pm.response.to.have.status(200));"
             ],
             "type": "text/javascript"
           }
