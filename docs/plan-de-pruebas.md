@@ -1,0 +1,1 @@
+# Plan de pruebas\n\nAlcance: backend, frontend, E2E, accesibilidad.\nFuera de alcance: carga masiva.\nEstrategia: unitarias, integracion, E2E, accesibilidad.\nCriterios entrada: entorno levantado.\nCriterios salida: tests 100%, cobertura >=90.\nRiesgos: datos de prueba.\nVersion: 1.0\n

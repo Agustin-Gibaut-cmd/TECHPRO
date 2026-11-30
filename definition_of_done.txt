@@ -1,0 +1,12 @@
+Definition of Done - TECHPRO
+
+- Codigo revisado y mergeado en develop/main.
+- Tests del backend y frontend pasan al 100%.
+- No hay archivos de codigo de mas de 100 lineas en server (produccion) sin justificacion.
+- No hay secretos ni credenciales en el repositorio.
+- .env.example completo y sin valores sensibles.
+- Migraciones aplicables en base limpia.
+- Documentacion actualizada (README.md y server/explicacion.md).
+- Docker compose config valido.
+- Cobertura de tests mantenida o mejorada.
+- Sin errores de TypeScript ni de lint en frontend.
